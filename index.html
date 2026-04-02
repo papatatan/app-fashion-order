@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PO Fashion App</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background-color: #f0f0f0;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="gas-iframe" src="" title="PO Fashion App"></iframe>
+
+    <script>
+      // 1. MASUKKAN URL GOOGLE APPS SCRIPT ANDA DI SINI
+      // Pastikan URL berakhiran /exec
+      const gasUrl =
+        "https://script.google.com/macros/s/AKfycbwSVA4McmZ73ow90mhc-QIrI1UXqTclpraCH-NP-Owe2zBlC7E99Jve9kRQMs7Ztgbu/exec";
+
+      // 2. Script ini akan mengambil tulisan "?page=brand" dari URL Vercel
+      const queryParams = window.location.search;
+
+      // 3. Script ini menggabungkan URL GAS dengan parameter halaman
+      // Sehingga iframe memuat link yang benar (contoh: .../exec?page=brand)
+      document.getElementById("gas-iframe").src = gasUrl + queryParams;
+    </script>
+  </body>
+</html>
